@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>かずわけゲーム</title>
-    <!-- Tone.jsとTailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <style>
@@ -17,7 +16,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh; /* 画面の高さを超えた場合にスクロール可能に */
+            /* 修正点: min-height: 100vh; を削除 */
             overflow-x: hidden; /* 横スクロールを無効化 */
             position: relative;
             padding: 1rem;
@@ -30,6 +29,8 @@
             justify-content: center;
             align-items: center;
             position: relative;
+            /* 修正点: 最大幅を追加 */
+            max-width: 800px;
         }
 
         #title-screen {
@@ -62,7 +63,7 @@
         .game-elements-container {
             position: relative;
             width: 100%; /* 幅を100%に設定 */
-            max-width: 800px; /* 最大幅を800pxに制限 */
+            max-width: 800px; /* 修正点: 最大幅を800pxに制限 */
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -282,6 +283,9 @@
             #split-area {
                 gap: 20px;
             }
+            .split-boxes {
+                flex-direction: column;
+            }
             .plate-box {
                 width: 140px; /* 皿サイズを調整 */
                 height: 140px;
@@ -301,7 +305,6 @@
 <body>
     <div id="game-container">
         
-        <!-- タイトル画面 -->
         <div id="title-screen">
             <h1 class="text-5xl font-bold mb-8">かずわけゲーム</h1>
             <p class="mb-6 text-xl">レベルを選んでね！</p>
@@ -312,7 +315,6 @@
             </div>
         </div>
 
-        <!-- ゲーム画面 -->
         <div id="game-screen" class="hidden">
             <div class="game-elements-container" id="game-elements-container">
                 <div id="problem-container">
@@ -324,19 +326,16 @@
     
                 <div id="timer" class="hidden"></div>
 
-                <!-- 皿のような分けるスペース -->
                 <div id="split-area">
                     <div class="split-boxes">
                         <div id="split-left" class="plate-box" ondrop="handleDrop(event)" ondragover="allowDrop(event)" ondragleave="handleDragLeave(event)"></div>
                         <div id="split-right" class="plate-box" ondrop="handleDrop(event)" ondragover="allowDrop(event)" ondragleave="handleDragLeave(event)"></div>
                     </div>
                 </div>
-                <!-- できた！ボタンを皿の下に移動 -->
                 <button id="submit-btn" class="btn mt-4" onclick="handleSubmit()">できた！</button>
             </div>
         </div>
 
-        <!-- メッセージボックス -->
         <div id="message-box" class="hidden">
             <p id="message-text" class="text-xl font-bold"></p>
             <button id="message-close-btn" class="btn mt-4 w-full">OK</button>
