@@ -8,16 +8,16 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <style>
         @media (orientation: landscape) {
-  body {
-    transform: rotate(90deg);
-    transform-origin: left top;
-    width: 100vh;
-    height: 100vw;
-    position: absolute;
-    top: 100%;
-    left: 0;
-  }
-}
+            body {
+                transform: rotate(90deg);
+                transform-origin: left top;
+                width: 100vh;
+                height: 100vw;
+                position: absolute;
+                top: 100%;
+                left: 0;
+            }
+        }
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
         html, body {
@@ -36,7 +36,7 @@
             align-items: center;
             box-sizing: border-box;
         }
-        
+
         #game-wrapper {
             width: 100%;
             height: 100%;
@@ -116,7 +116,7 @@
             justify-content: center;
             align-items: center;
         }
-        
+
         #problem-question {
             font-size: 1.2rem;
             font-weight: bold;
@@ -133,11 +133,11 @@
             transition: opacity 0.75s ease-in-out;
             margin: 0;
         }
-        
+
         #problem-text.fade-out {
             opacity: 0;
         }
-        
+
         #problem-text.fade-in {
             opacity: 1;
         }
@@ -258,7 +258,7 @@
             flex-direction: column;
             gap: 15px;
         }
-        
+
         #problem-text-and-button-container {
             display: flex;
             flex-direction: column;
@@ -285,7 +285,7 @@
             z-index: 100;
             display: none;
         }
-        
+
         @media (max-width: 600px) {
             #problem-container {
                 border-width: 5px;
@@ -331,7 +331,7 @@
 <body>
     <div id="game-wrapper">
         <div id="game-container">
-            
+
             <div id="title-screen">
                 <h1 class="text-5xl font-bold mb-8">かずわけゲーム</h1>
                 <p class="mb-6 text-xl">レベルを選んでね！</p>
@@ -350,7 +350,7 @@
                         <p id="problem-text">3</p>
                         <div id="marbles-area" ondrop="handleDrop(event)" ondragover="allowDrop(event)" ondragleave="handleDragLeave(event)"></div>
                     </div>
-        
+
                     <div id="timer" class="hidden"></div>
 
                     <div id="split-area">
@@ -371,7 +371,6 @@
     </div>
 
     <script>
-        // ゲームの状態を管理する変数
         let currentLevel = 0;
         let currentNumber = 0;
         let allCombinations = [];
@@ -382,7 +381,6 @@
         let isAnimating = false;
         let synth;
 
-        // UI要素への参照
         const titleScreen = document.getElementById('title-screen');
         const gameScreen = document.getElementById('game-screen');
         const gameElementsContainer = document.getElementById('game-elements-container');
@@ -406,7 +404,7 @@
             synth.triggerAttackRelease("C5", "8n", "+0.01");
             synth.triggerAttackRelease("G5", "8n", "+0.15");
         }
-        
+
         async function playIncorrectSound() {
             await Tone.start();
             synth.triggerAttackRelease("F#3", "8n");
@@ -424,7 +422,7 @@
                 draggedMarble.classList.add('opacity-50');
                 document.body.appendChild(draggedMarble);
                 originalMarble.style.visibility = 'hidden';
-                
+
                 const touch = e.touches[0];
                 draggedMarble.style.left = `${touch.clientX - marble.offsetWidth / 2}px`;
                 draggedMarble.style.top = `${touch.clientY - marble.offsetHeight / 2}px`;
@@ -453,7 +451,7 @@
             if (originalMarble) {
                 originalMarble.style.visibility = 'visible';
             }
-            
+
             if (parentSplitBox) {
                 parentSplitBox.appendChild(originalMarble);
             } else if (marblesAreaElement) {
@@ -514,16 +512,14 @@
                 marble.addEventListener('dragend', handleDragEnd);
             });
         }
-        
+
         function startGame(level) {
             initializeSound();
             currentLevel = level;
             titleScreen.style.display = 'none';
-            
-            // 修正点: `hidden`クラスを削除してから`display`を変更
-            gameScreen.classList.remove('hidden'); 
+            gameScreen.classList.remove('hidden');
             gameScreen.style.display = 'flex';
-            
+
             if (currentLevel === 1) {
                 problemQueue = [...numbers];
             } else if (currentLevel === 2) {
@@ -633,7 +629,7 @@
                 foundCombinations.add(currentCombination);
                 updateLamps();
                 playCorrectSound();
-                
+
                 if (foundCombinations.size === allCombinations.length) {
                     if (currentLevel === 3) {
                         resetTimer();
@@ -704,6 +700,16 @@
             problemQueue = [];
         }
 
+        // DOMContentLoadedイベントでボタンのイベントリスナーを設定
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const buttons = document.querySelectorAll('.button-group .btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const level = parseInt(button.textContent.match(/\d+/)[0]);
+                    startGame(level);
+                });
+            });
+        });
     </script>
 </body>
 </html>
